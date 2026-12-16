@@ -15,10 +15,11 @@ spring:
     driver-class-name: org.postgresql.Driver
     hikari:
       pool-name: MedidoresHikariPool
-      maximum-pool-size: ${DB_POOL_MAX:10}
-      minimum-idle: ${DB_POOL_MIN:2}
-      connection-timeout: 20000
+      maximum-pool-size: ${DB_POOL_MAX:5}
+      minimum-idle: ${DB_POOL_MIN:1}
+      connection-timeout: 45000
       idle-timeout: 300000
+      max-lifetime: 600000
 
   jpa:
     open-in-view: false
@@ -36,6 +37,8 @@ spring:
   flyway:
     enabled: true
     baseline-on-migrate: true
+    connect-retries: 5
+    connect-retries-interval: 5
     locations: classpath:db/migration
 
 app:
