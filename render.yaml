@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: medidores-biblian-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /v3/api-docs
+    envVars:
+      - key: PORT
+        value: "8080"
+      - key: DB_URL
+        sync: false # jdbc:postgresql://<HOST>:<PORT>/<DB>?sslmode=require (Supabase o Neon)
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: APP_SEED_ENABLED
+        value: "true"
