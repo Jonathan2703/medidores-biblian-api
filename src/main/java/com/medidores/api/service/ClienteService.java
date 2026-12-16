@@ -40,7 +40,7 @@ public class ClienteService {
 
     @Transactional(readOnly = true)
     public Page<ClienteResponse> buscar(String q, boolean soloActivos, Pageable pageable) {
-        String filtro = (q == null || q.isBlank()) ? null : q.trim();
+        String filtro = (q == null || q.isBlank()) ? "" : q.trim().toLowerCase();
         return clienteRepository.buscar(filtro, soloActivos, pageable).map(ClienteResponse::from);
     }
 

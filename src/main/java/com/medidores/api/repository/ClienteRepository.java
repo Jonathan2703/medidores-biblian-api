@@ -20,10 +20,10 @@ public interface ClienteRepository extends JpaRepository<Cliente, UUID> {
             SELECT c FROM Cliente c
             WHERE (:soloActivos = FALSE OR c.activo = TRUE)
               AND (
-                    :q IS NULL
-                    OR LOWER(c.nombreCompleto) LIKE LOWER(CONCAT('%', :q, '%'))
-                    OR LOWER(c.codigoCliente)  LIKE LOWER(CONCAT('%', :q, '%'))
-                    OR LOWER(c.direccion)      LIKE LOWER(CONCAT('%', :q, '%'))
+                    :q = ''
+                    OR LOWER(c.nombreCompleto) LIKE CONCAT('%', :q, '%')
+                    OR LOWER(c.codigoCliente)  LIKE CONCAT('%', :q, '%')
+                    OR LOWER(c.direccion)      LIKE CONCAT('%', :q, '%')
                   )
             ORDER BY c.nombreCompleto ASC
             """)
